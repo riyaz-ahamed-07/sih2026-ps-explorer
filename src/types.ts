@@ -33,7 +33,9 @@ export type Dataset = {
 };
 
 export async function loadData(): Promise<Dataset> {
-  const res = await fetch("/data/problem_statements.json");
-  if (!res.ok) throw new Error("Failed to load problem statements");
+  // Respect Vite `base` (local `/` vs GitHub Pages `/sih2026-ps-explorer/`)
+  const url = `${import.meta.env.BASE_URL}data/problem_statements.json`;
+  const res = await fetch(url);
+  if (!res.ok) throw new Error(`Failed to load problem statements (${res.status}) from ${url}`);
   return res.json();
 }
